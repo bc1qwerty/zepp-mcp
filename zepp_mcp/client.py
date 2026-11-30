@@ -763,7 +763,8 @@ def load_dotenv(path: str | os.PathLike[str]) -> None:
     Never logs values -- this file holds a password.
     """
     try:
-        lines = open(path, encoding="utf-8").read().splitlines()
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
     except OSError:
         return
     for raw in lines:

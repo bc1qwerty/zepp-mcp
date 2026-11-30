@@ -80,7 +80,9 @@ def test_total_asleep_includes_rem(band_rows):
     assert sleep["total_asleep_minutes"] == (
         sleep["light_minutes"] + sleep["deep_minutes"] + sleep["rem_minutes"]
     )
-    assert sleep["total_asleep_minutes"] > sleep["light_minutes"] + sleep["deep_minutes"]
+    assert sleep["total_asleep_minutes"] > (
+        sleep["light_minutes"] + sleep["deep_minutes"]
+    )
 
 
 def test_daily_summary_units(band_rows):
@@ -528,7 +530,7 @@ def test_heart_zones_decode_into_bounded_bands():
     bands = zones["zones"]
     assert bands[0]["lower_bpm"] == 0
     assert bands[0]["upper_bpm"] == 107
-    for previous, current in zip(bands, bands[1:]):
+    for previous, current in zip(bands, bands[1:], strict=False):
         assert current["lower_bpm"] == previous["upper_bpm"]
     assert sum(b["seconds"] for b in bands) == zones["total_seconds"]
     assert round(sum(b["percent"] for b in bands)) == 100

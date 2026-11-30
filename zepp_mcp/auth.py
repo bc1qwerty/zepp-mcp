@@ -25,6 +25,7 @@ the cached token expires.
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import json
 import os
@@ -93,7 +94,7 @@ class Credential:
         }
 
     @classmethod
-    def from_json(cls, blob: dict[str, Any]) -> "Credential":
+    def from_json(cls, blob: dict[str, Any]) -> Credential:
         return cls(
             app_token=blob["app_token"], user_id=blob["user_id"],
             region_host=blob["region_host"],
@@ -110,7 +111,8 @@ def _build_payload(email: str, password: str, country: str) -> bytes:
         "region": "us-west-2", "token": ["access", "refresh"],
         "country_code": country,
     }, doseq=True).encode()
-    return AES.new(_AES_KEY, AES.MODE_CBC, iv=_AES_IV).encrypt(pad(body, AES.block_size))
+    cipher = AES.new(_AES_KEY, AES.MODE_CBC, iv=_AES_IV)
+    return cipher.encrypt(pad(body, AES.block_size))
 
 
 def _region_host(payload: dict[str, Any]) -> str:
@@ -269,10 +271,8 @@ def save_cached(credential: Credential) -> None:
 
 
 def clear_cached() -> None:
-    try:
+    with contextlib.suppress(OSError):
         cache_path().unlink(missing_ok=True)
-    except OSError:
-        pass
 
 
 def describe_expiry(credential: Credential) -> str:

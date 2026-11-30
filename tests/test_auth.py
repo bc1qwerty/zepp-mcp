@@ -94,7 +94,9 @@ def test_device_id_persists_to_disk_next_to_the_token_cache():
     assert auth.device_id_path().read_text().strip() == first_call
 
 
-def test_device_id_is_ephemeral_when_caching_is_disabled(monkeypatch: pytest.MonkeyPatch):
+def test_device_id_is_ephemeral_when_caching_is_disabled(
+    monkeypatch: pytest.MonkeyPatch,
+):
     monkeypatch.setenv("ZEPP_TOKEN_CACHE", "off")
 
     assert auth.device_id() != auth.device_id()

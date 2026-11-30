@@ -35,7 +35,7 @@ enums (AGPL; ids only). See docs/capability-matrix.md "Sport codes".
 Local overrides: set ZEPP_SPORT_CODES to a JSON object, or to the path of a
 JSON file holding one, mapping code -> name or code -> {"name", "family"}:
 
-    ZEPP_SPORT_CODES='{"17": "tennis", "301": {"name": "padel", "family": "racket_sport"}}'
+    ZEPP_SPORT_CODES='{"17":"tennis","301":{"name":"padel","family":"racket_sport"}}'
 
 Overrides win over every tier and report confidence "user".
 """
