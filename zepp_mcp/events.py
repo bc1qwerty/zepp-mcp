@@ -105,7 +105,9 @@ def zone(name: object, fallback: dt.tzinfo = dt.UTC) -> dt.tzinfo:
     if not isinstance(name, str) or not name.strip():
         return fallback
     candidate = name.rsplit(",", 1)[-1].strip()
-    for key in (candidate, _LEGACY_ZONES.get(candidate)):
+    # Canonical name first: full tz databases (macOS) also resolve the alias,
+    # and then the same zone would be reported under two names.
+    for key in (_LEGACY_ZONES.get(candidate), candidate):
         if not key:
             continue
         try:
